@@ -51,6 +51,7 @@ Seed: 14927 (öğrenci numarasının son beş hanesi + 2026).
 
 - Yapılandırma ve test tahminleri: `c88505a`
 - Test ölçütleri: `2493aa3`
+- Sonraki commit'ler: U-Net CPU süresi ve Kontrol 3 / B2 eşleştirmesindeki IoU düzeltmesi (tahminler değişmedi)
 
 ## Dosyalar
 
@@ -69,7 +70,7 @@ Seed: 14927 (öğrenci numarasının son beş hanesi + 2026).
 | `table1_segmentation.csv`, `table3_classification_test.csv` | Rapordaki tablolar |
 | `d15_comparison.csv`, `d12_vs_d16.csv`, `common_frames_AB.csv` | D15, D16 ve ortak kare karşılaştırmaları |
 | `control_*.csv`, `gt_matching.csv`, `error_gallery.csv` | Kontrol deneyleri ve hata analizi |
-| `bonus_b2_common_nuclei.csv`, `bonus_b4_tracks.csv` | Bonus deneyler |
+| `bonus_b2_common_nuclei.csv`, `bonus_b4_tracks.csv`, `bonus_b4_unmatched.csv` | Bonus deneyler |
 | `figures/` | Görüntü içermeyen grafikler |
 
 `best_model.pth` dosyası özel teslimde paylaşıldı.
