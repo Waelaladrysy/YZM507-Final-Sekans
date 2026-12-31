@@ -1,0 +1,167 @@
+{
+  "seed": 14927,
+  "split": {
+    "test": [
+      0,
+      16
+    ],
+    "val": [
+      22,
+      37
+    ],
+    "train": [
+      43,
+      91
+    ],
+    "buffer": [
+      [
+        17,
+        21
+      ],
+      [
+        38,
+        42
+      ]
+    ]
+  },
+  "method_A": {
+    "clahe_clip": 2.0,
+    "clahe_tile": [
+      8,
+      8
+    ],
+    "method": "adaptive_gaussian",
+    "block": 201,
+    "C": -10,
+    "on_isleme": "p1-p99 germe",
+    "degisiklik_secildi": true
+  },
+  "method_B": {
+    "kaynak": "UNet_Starter.ipynb",
+    "best_epoch": 8,
+    "val_st_dice": 0.9553944384377946,
+    "lo": 0,
+    "hi": 255,
+    "threshold": 0.5
+  },
+  "postprocess": {
+    "fill_holes": true,
+    "min_area": 50,
+    "connectivity": 8,
+    "ws_min_distance": 20,
+    "exclude_border": false
+  },
+  "border_rule": "kenara degen nesne sayima girer, oznitelige girmez",
+  "features": {
+    "intensity_range": [
+      0.0,
+      255.0
+    ],
+    "hist_bins": 256,
+    "ddof_pixel": 0,
+    "skew_bias": false,
+    "kurtosis_fisher": true,
+    "perimeter": "skimage regionprops perimeter",
+    "glcm_levels": 32,
+    "glcm_distance": 1,
+    "glcm_angles": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "glcm": "simetrik, normalize, iki uc da maske icinde",
+    "d15": "cekirdek ici min-maks, q=min(31, floor(32x))",
+    "d07_versions": {
+      "minmax": "kare min-maks [0,1]",
+      "clahe": "clipLimit=2.0, tileGridSize=(8,8), /255"
+    }
+  },
+  "selection": {
+    "A": {
+      "cekirdek_top10": [
+        "homogeneity",
+        "skew",
+        "correlation",
+        "kurtosis",
+        "major_axis",
+        "minor_axis",
+        "solidity",
+        "min",
+        "circularity",
+        "perimeter"
+      ],
+      "kare_top10": [
+        "median_std",
+        "median_mean",
+        "max_std",
+        "skew_median",
+        "kurtosis_median",
+        "min_mean",
+        "kurtosis_mean",
+        "area_std",
+        "circularity_std",
+        "circularity_mean"
+      ],
+      "D11": {
+        "feature": "homogeneity",
+        "esik": 0.6219736246530403,
+        "yuksek_sinif": 1
+      },
+      "D12": {
+        "val_dengeli": {
+          "D08": 0.84375,
+          "D09": 0.9375,
+          "D10": 0.96875
+        },
+        "secilen": "D10"
+      }
+    },
+    "B": {
+      "cekirdek_top10": [
+        "dissimilarity",
+        "skew",
+        "kurtosis",
+        "solidity",
+        "circularity",
+        "minor_axis",
+        "axis_ratio",
+        "perimeter",
+        "major_axis",
+        "min"
+      ],
+      "kare_top10": [
+        "energy_median",
+        "median_std",
+        "dissimilarity_mean",
+        "skew_mean",
+        "max_median",
+        "asm_std",
+        "area_std",
+        "kurtosis_median",
+        "axis_ratio_median",
+        "circularity_std"
+      ],
+      "D11": {
+        "feature": "dissimilarity",
+        "esik": 1.1900571497717594,
+        "yuksek_sinif": 0
+      },
+      "D12": {
+        "val_dengeli": {
+          "D08": 1.0,
+          "D09": 1.0,
+          "D10": 1.0
+        },
+        "secilen": "D10"
+      }
+    }
+  },
+  "classification": {
+    "kural": "en yakin merkez, Oklid, esitlikte 0",
+    "olcekleme": "gelistirme ort/std ddof=0",
+    "doldurma": "gelistirme medyani",
+    "spearman_esik": 0.9,
+    "fisher_eps": 1e-12
+  }
+}
