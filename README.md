@@ -50,7 +50,7 @@ Seed: 14927 (öğrenci numarasının son beş hanesi + 2026).
 ## Commit'ler
 
 - Yapılandırma ve test tahminleri: `c88505a`
-- Test ölçütleri: `__COMMIT2__`
+- Test ölçütleri: `2493aa3`
 
 ## Dosyalar
 
