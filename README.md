@@ -23,7 +23,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-U-Net eğitimi Google Colab'da yapıldı (PyTorch __TORCH__, GPU: __GPU__).
+U-Net eğitimi Google Colab'da yapıldı (PyTorch 2.14.1+cu130, Colab GPU).
 
 ## Klasör düzeni
 
@@ -49,7 +49,7 @@ Seed: 14927 (öğrenci numarasının son beş hanesi + 2026).
 
 ## Commit'ler
 
-- Yapılandırma ve test tahminleri: `__COMMIT1__`
+- Yapılandırma ve test tahminleri: `c88505a`
 - Test ölçütleri: `__COMMIT2__`
 
 ## Dosyalar
